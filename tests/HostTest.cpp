@@ -1,4 +1,4 @@
-// Struay - loads the built .vst3 the way a DAW would, plays a note through it
+// Struay - loads the built .vst3 or .component the way a DAW would, plays a note through it
 // and checks that sound comes out.
 #include <juce_audio_processors/juce_audio_processors.h>
 
@@ -10,13 +10,20 @@ int main (int argc, char* argv[])
 
     if (argc < 2)
     {
-        std::printf ("usage: StruayHostTest <path to Struay.vst3>\n");
+        std::printf ("usage: StruayHostTest <path to Struay.vst3 or Struay.component>\n");
         return 2;
     }
 
     const auto path = juce::File::getCurrentWorkingDirectory().getChildFile (argv[1]).getFullPathName();
 
-    juce::VST3PluginFormat format;
+    juce::VST3PluginFormat vst3;
+    juce::AudioPluginFormat* chosen = &vst3;
+   #if JUCE_PLUGINHOST_AU
+    juce::AudioUnitPluginFormat audioUnit;
+    if (path.endsWithIgnoreCase (".component"))
+        chosen = &audioUnit;
+   #endif
+    auto& format = *chosen;
     juce::OwnedArray<juce::PluginDescription> found;
     format.findAllTypesForFile (found, path);
 

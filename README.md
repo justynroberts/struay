@@ -1,6 +1,6 @@
 # Struay
 
-A sampled grand piano that can dissolve into granular soundscapes. VST3 instrument and standalone app, built with JUCE on the Salamander Grand Piano V3 samples (Yamaha C5).
+A sampled grand piano that can dissolve into granular soundscapes. VST3 and Audio Unit instrument and standalone app, built with JUCE on the Salamander Grand Piano V3 samples (Yamaha C5).
 
 ![Struay interface](docs/interface.png)
 
@@ -13,6 +13,23 @@ A sampled grand piano that can dissolve into granular soundscapes. VST3 instrume
 **Space.** Tape wow and warmth, a cross-fed delay, and a large modulated reverb with an octave-up shimmer path. A limiter sits on the output.
 
 42 presets in six groups (Piano, Tape, Clouds, Frozen, Deep and Strange) run from a plain concert grand (`Struay`, `Concert Hall`, `Felt`) to pure texture (`Black Ice`, `Aurora`, `Swarm`). The arrows step through them and the name opens the list.
+
+## Install
+
+Get it from [Audio by Fintonlabs](https://github.com/justynroberts/audio-by-fintonlabs), which can also fetch the piano samples. On a Mac, Logic and GarageBand use the Audio Unit, which starts with version 0.3.0, and other music software the VST3.
+
+## Building (Mac)
+
+Requirements: Xcode command line tools, CMake 3.22 or later, Git.
+
+```sh
+git clone --recurse-submodules <this repository>
+cd struay
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target Struay_VST3 Struay_AU Struay_Standalone
+```
+
+The samples go in `~/Library/Application Support/Struay/SalamanderGrandPiano`. Copy `Struay.component` into `~/Library/Audio/Plug-Ins/Components` and `Struay.vst3` into `~/Library/Audio/Plug-Ins/VST3`, then run `auval -v aumu Stry Fntl`.
 
 ## Building (Windows)
 
@@ -45,7 +62,7 @@ cmake --build build --config Release --target StruayRenderTest StruayHostTest
 ./build/StruayHostTest_artefacts/Release/StruayHostTest.exe build/Struay_artefacts/Release/VST3/Struay.vst3
 ```
 
-`StruayRenderTest` plays a phrase through every preset, writes WAV files and an interface snapshot to `renders/`, and fails on silence, clipping or bad samples. `StruayHostTest` loads the built VST3 through JUCE's VST3 host and checks that it produces sound and opens its editor.
+`StruayRenderTest` plays a phrase through every preset, writes WAV files and an interface snapshot to `renders/`, and fails on silence, clipping or bad samples. `StruayHostTest` loads the built VST3 through JUCE's VST3 host and checks that it produces sound and opens its editor. On a Mac it takes `Struay.component` too.
 
 ## Layout
 
