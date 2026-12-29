@@ -1,8 +1,22 @@
 # Struay
 
-A sampled grand piano that can dissolve into granular soundscapes. VST3 and Audio Unit instrument and standalone app, built with JUCE on the Salamander Grand Piano V3 samples (Yamaha C5).
+A sampled grand piano that can dissolve into granular soundscapes. VST3, Audio Unit and CLAP instrument and standalone app on macOS, VST3 and CLAP on Windows, built with JUCE on the Salamander Grand Piano V3 samples (Yamaha C5).
 
 ![Struay interface](docs/interface.png)
+
+## Quick start
+
+1. Install it with [Audio by Fintonlabs](https://github.com/justynroberts/audio-by-fintonlabs/releases/latest) (Mac and Windows), or take the disk image from this repo's releases. Let the installer fetch the piano samples as well (about 720 MB). Then quit and reopen your music software so it sees the plug-in.
+2. Add Struay to a MIDI or instrument track and open its window.
+3. Look at the status text at the top right. It reads "Loading the piano" for a moment and Struay makes no sound until that has finished.
+4. If it reads "Piano samples not found / click to locate", Struay stays silent. Fetch the samples with the installer, or click the text and choose "Locate the sample folder...".
+5. The first preset, `Struay`, is a plain grand piano. Play from your keyboard or click the keys along the bottom of the window.
+6. Click the preset name to open the list and try `Island Mist` from Clouds or `Black Ice` from Frozen. The arrows either side of the name step through the presets.
+7. The two LEVEL dials set the balance: the one under PIANO is the piano and the one under GRAINS is the grain cloud. Turn the first down and the second up to go from piano to texture.
+8. FELT softens the piano, and REVERB, under SPACE, sets how much of the hall you hear. Hold the pointer over a dial to read its value.
+9. There is no button for saving a preset: the sound is saved with your project. If memory is short, click the status text and pick "Light - 4 velocity layers".
+
+The rest of this page covers the details.
 
 ## What it does
 
@@ -77,5 +91,6 @@ cmake --build build --config Release --target StruayRenderTest StruayHostTest
 
 ## Credits and licences
 
+- Struay's own code is under the MIT licence (`LICENSE`).
 - **Salamander Grand Piano V3** by Alexander Holm, retuned by Markus Fiedler, SFZ reconstruction by kinwie. Licensed CC BY 3.0. Anything distributed with these samples must credit Alexander Holm.
 - **JUCE** is used under its AGPLv3 option. Distributing binaries built this way means offering the source under AGPLv3, unless a commercial JUCE licence is bought.
