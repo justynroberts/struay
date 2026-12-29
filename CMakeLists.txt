@@ -53,6 +53,18 @@ juce_add_plugin(Struay
     NEEDS_WEB_BROWSER FALSE
     NEEDS_CURL FALSE)
 
+# CLAP, through clap-juce-extensions: a local checkout with -DSTRUAY_CLAP_PATH, otherwise the pinned commit is fetched.
+# CLAP_ID never changes: hosts find the plug-in by it.
+set(STRUAY_CLAP_PATH "" CACHE PATH "Path to a clap-juce-extensions checkout (optional)")
+if(STRUAY_CLAP_PATH)
+    add_subdirectory("${STRUAY_CLAP_PATH}" clap-juce-extensions EXCLUDE_FROM_ALL)
+else()
+    include(FetchContent)
+    FetchContent_Declare(clap-juce-extensions GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git GIT_TAG 7adee3a1bd4684d4caa5601100e364abccff4b4d)
+    FetchContent_MakeAvailable(clap-juce-extensions)
+endif()
+clap_juce_extensions_plugin(TARGET Struay CLAP_ID "com.fintonlabs.struay" CLAP_FEATURES instrument sampler)
+
 target_sources(Struay PRIVATE ${STRUAY_SOURCES})
 target_compile_definitions(Struay PUBLIC ${STRUAY_DEFINITIONS})
 
